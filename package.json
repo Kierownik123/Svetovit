@@ -1,0 +1,24 @@
+{
+    "name": "svetovit",
+    "version": "0.0.1",
+    "description": "",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Kierownik123/Svetovit.git"
+    },
+    "homepage": "https://github.com/Kierownik123/Svetovit",
+    "author": "Kierownik123",
+    "license": "MIT",
+    "type": "module",
+    "bin": {
+        "svetovit": "./src/server.ts",
+        "svetovit-cli": "./src/cli.ts"
+    },
+    "dependencies": {
+        "yjs": "^13.6.31"
+    },
+    "devDependencies": {
+        "@types/bun": "*",
+        "typescript": "^7"
+    }
+}
