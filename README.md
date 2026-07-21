@@ -15,7 +15,7 @@ bun install
 ### 1. Uruchom serwer relay
 
 ```bash
-bun run src/server.ts
+PASSWORD=password bun run src/server.ts
 ```
 
 Domyślny port: `1234`. Zmiana portu:
@@ -29,7 +29,7 @@ PORT=8080 bun run src/server.ts
 Na każdej maszynie (lub w osobnym terminalu) uruchom klienta wskazującego na ten sam serwer:
 
 ```bash
-bun run src/cli.ts ./moj-katalog --server ws://localhost:1234
+bun run src/cli.ts ./twoj_katalog --password password --server ws://localhost:1234
 ```
 
 ## Licencja

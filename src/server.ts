@@ -3,13 +3,24 @@
 import type { ServerWebSocket } from "bun";
 
 const PORT = +process.env.PORT || "1234";
+const PASSWORD = process.env.PASSWORD;
+
+if (!PASSWORD) {
+    console.error("[server] brak zmiennej PASSWORD — serwer nie może wystartować");
+    process.exit(1);
+}
 
 const clients = new Set<ServerWebSocket<undefined>>();
 
 Bun.serve({
     port: PORT,
     fetch(req, server) {
-        if (server.upgrade(req, { data: undefined })) return;
+        const url = new URL(req.url);
+        const password = url.searchParams.get("password");
+        if (password !== PASSWORD) {
+            return new Response("Unauthorized", { status: 401 });
+        }
+        if (server.upgrade(req)) return;
         return new Response("Y-SyncFS relay server", { status: 426 });
     },
     websocket: {

@@ -6,6 +6,7 @@ import type { FSWatcher } from "fs";
 export interface SyncConfig {
     rootDir: string;
     serverUrl: string;
+    password: string;
     ignore: string[];
     textExtensions: string[];
 }
@@ -13,6 +14,7 @@ export interface SyncConfig {
 const DEFAULT_CONFIG: SyncConfig = {
     rootDir: ".",
     serverUrl: "ws://localhost:1234",
+    password: "",
     ignore: [".git", "node_modules", ".DS_Store", "Thumbs.db"],
     textExtensions: [
         ".ts", ".js", ".json", ".md", ".txt", ".yml", ".yaml",
@@ -70,7 +72,10 @@ export class SyncEngine {
         };
         this.doc.on("update", suppressDuringInitialSync);
 
-        this.ws = new WebSocket(this.cfg.serverUrl);
+        const wsUrl = this.cfg.password
+            ? `${this.cfg.serverUrl}?password=${encodeURIComponent(this.cfg.password)}`
+            : this.cfg.serverUrl;
+        this.ws = new WebSocket(wsUrl);
         await new Promise<void>((res, rej) => {
             this.ws!.onopen = () => res();
             this.ws!.onerror = (e) => rej(e);
